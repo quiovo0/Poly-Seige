@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>POLY-SIEGE: OPERATION OMEGA</title>
+<title>FARLINE: FIELD OPERATIONS</title>
 <style>
   :root {
-    --color-neon-orange: #ff6600;
-    --color-neon-cyan: #00ffff;
-    --color-panel-bg: rgba(0, 0, 0, 0.7);
-    --color-text: #e8e8e8;
+    --color-neon-orange: #d7a45b;
+    --color-neon-cyan: #a7c7ad;
+    --color-panel-bg: rgba(16, 23, 21, 0.92);
+    --color-text: #e8e5d9;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -19,7 +19,7 @@
     height: 100%;
     overflow: hidden;
     background: #000;
-    font-family: 'Consolas', 'Courier New', monospace;
+    font-family: 'Trebuchet MS', Arial, sans-serif;
     color: var(--color-text);
   }
 
@@ -51,18 +51,18 @@
     pointer-events: none;
   }
 
-  #game-title {
+  .game-title {
     font-size: 3.5rem;
-    font-weight: 900;
-    letter-spacing: 0.15em;
+    font-weight: 800;
+    letter-spacing: 0.24em;
     color: var(--color-neon-cyan);
-    text-shadow: 0 0 12px var(--color-neon-cyan), 0 0 32px rgba(0, 255, 255, 0.4);
+    text-shadow: none;
     margin-bottom: 0.25em;
   }
 
-  #game-subtitle {
+  .game-subtitle {
     font-size: 1rem;
-    letter-spacing: 0.3em;
+    letter-spacing: 0.22em;
     color: var(--color-neon-orange);
     margin-bottom: 2.5em;
     text-transform: uppercase;
@@ -70,10 +70,9 @@
 
   .prompt-box {
     padding: 1em 2.5em;
-    border: 2px solid var(--color-neon-orange);
+    border: 1px solid var(--color-neon-orange);
     background: var(--color-panel-bg);
-    backdrop-filter: blur(10px);
-    border-radius: 4px;
+    border-radius: 0;
     font-size: 1.1rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -81,8 +80,8 @@
   }
 
   @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 8px rgba(255, 102, 0, 0.4); }
-    50% { box-shadow: 0 0 22px rgba(255, 102, 0, 0.9); }
+    0%, 100% { box-shadow: 0 0 0 rgba(215, 164, 91, 0); }
+    50% { box-shadow: 0 0 14px rgba(215, 164, 91, 0.3); }
   }
 
   #controls-hint {
@@ -205,19 +204,19 @@
     border-radius: 4px;
     pointer-events: none;
   }
-  #health-icon { color: #ff4444; font-size: 1.1rem; }
+  #health-icon { color: var(--color-neon-cyan); font-size: 1.1rem; font-weight: 800; }
   #health-bar-track {
     width: 150px;
     height: 12px;
     background: rgba(0, 0, 0, 0.6);
-    border: 1px solid #663333;
+    border: 1px solid #4f634f;
     border-radius: 3px;
     overflow: hidden;
   }
   #health-bar-fill {
     height: 100%;
     width: 100%;
-    background: linear-gradient(90deg, #b31212, #ff4444);
+    background: linear-gradient(90deg, #657e68, #a7c7ad);
     transition: width 0.2s ease;
   }
   #health-number {
@@ -285,8 +284,8 @@
   #drone-jump-hud.ready #drone-jump-icon {
     color: var(--color-neon-cyan);
     border-color: var(--color-neon-cyan);
-    background: rgba(0, 255, 255, 0.12);
-    box-shadow: 0 0 10px rgba(0, 255, 255, 0.35);
+    background: rgba(167, 199, 173, 0.12);
+    box-shadow: 0 0 10px rgba(167, 199, 173, 0.2);
   }
   #drone-jump-bar-track {
     width: 36px;
@@ -333,8 +332,8 @@
   #drone-boost-hud.active #drone-boost-icon {
     color: var(--color-neon-cyan);
     border-color: var(--color-neon-cyan);
-    background: rgba(0, 255, 255, 0.12);
-    box-shadow: 0 0 10px rgba(0, 255, 255, 0.35);
+    background: rgba(167, 199, 173, 0.12);
+    box-shadow: 0 0 10px rgba(167, 199, 173, 0.2);
   }
   #drone-boost-hud.depleted #drone-boost-icon {
     color: #555;
@@ -443,8 +442,7 @@
   }
   #settings-toggle-button:hover { border-color: var(--color-neon-cyan); color: var(--color-neon-cyan); }
 
-  /* ========== OPERATOR SELECT ========== */
-  /* ========== MAIN MENU (Online / vs Bots) ========== */
+  /* ========== ORIGINAL FIELD MENU ========== */
   #main-menu-overlay {
     position: fixed;
     top: 0;
@@ -453,36 +451,45 @@
     height: 100%;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    background: rgba(5, 8, 12, 0.96);
+    padding: 8vw;
+    background:
+      repeating-linear-gradient(135deg, transparent 0 28px, rgba(167, 199, 173, 0.035) 29px 30px),
+      linear-gradient(110deg, #0d1412, #161f1c);
     z-index: 115;
   }
 
   #mode-select-buttons {
     display: flex;
-    gap: 1.5em;
+    gap: 1em;
     margin-top: 1em;
+    align-items: stretch;
   }
 
   .mode-card {
-    width: 220px;
-    padding: 1.6em 1.2em;
+    width: min(320px, 80vw);
+    padding: 1.4em 1.5em;
     background: var(--color-panel-bg);
-    backdrop-filter: blur(10px);
-    border: 2px solid #444;
-    border-radius: 6px;
+    border: 1px solid #657269;
+    border-left: 4px solid var(--color-neon-orange);
+    border-radius: 0;
     color: var(--color-text);
     font-family: inherit;
     cursor: pointer;
-    text-align: center;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    text-align: left;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
   }
 
   .mode-card:hover {
     border-color: var(--color-neon-cyan);
-    box-shadow: 0 0 18px rgba(0, 255, 255, 0.4);
-    transform: translateY(-4px);
+    background: rgba(42, 59, 49, 0.96);
+    transform: translateX(4px);
+  }
+  .mode-card:focus-visible,
+  .operator-card:focus-visible {
+    outline: 2px solid var(--color-neon-orange);
+    outline-offset: 3px;
   }
 
   .mode-name {
@@ -498,26 +505,6 @@
     color: #aaa;
   }
 
-  #online-unavailable-panel {
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.4em;
-    margin-top: 1.5em;
-    max-width: 420px;
-    padding: 1.4em 1.6em;
-    background: var(--color-panel-bg);
-    backdrop-filter: blur(10px);
-    border: 1px solid var(--color-neon-orange);
-    border-radius: 6px;
-    text-align: center;
-    font-size: 0.85rem;
-    line-height: 1.6;
-    color: #ddd;
-  }
-  #online-unavailable-panel.visible { display: flex; }
-  #online-unavailable-panel b { color: var(--color-neon-orange); }
-
   #operator-select-overlay {
     position: fixed;
     top: 0;
@@ -526,58 +513,105 @@
     height: 100%;
     display: none;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    background: rgba(5, 8, 12, 0.96);
+    padding: 5vw 8vw;
+    overflow-y: auto;
+    background: linear-gradient(110deg, #0d1412, #161f1c);
     z-index: 110;
   }
   #operator-select-overlay.visible { display: flex; }
 
   #operator-cards {
-    display: flex;
-    gap: 1.5em;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(190px, 1fr));
+    gap: 1em;
+    width: min(960px, 100%);
     margin-top: 1em;
   }
 
   .operator-card {
-    width: 190px;
-    padding: 1.4em 1em;
-    background: var(--color-panel-bg);
-    backdrop-filter: blur(10px);
-    border: 2px solid #444;
-    border-radius: 6px;
+    min-height: 230px;
+    padding: 1.25em;
+    background: linear-gradient(145deg, rgba(35, 46, 40, 0.96), rgba(18, 25, 23, 0.96));
+    border: 1px solid #657269;
+    border-top: 3px solid var(--color-neon-cyan);
+    border-radius: 0;
     color: var(--color-text);
     font-family: inherit;
     cursor: pointer;
-    text-align: center;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    text-align: left;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
   }
 
   .operator-card:hover {
     border-color: var(--color-neon-cyan);
-    box-shadow: 0 0 18px rgba(0, 255, 255, 0.4);
-    transform: translateY(-4px);
+    background: linear-gradient(145deg, rgba(48, 65, 53, 0.98), rgba(21, 31, 27, 0.98));
+    transform: translateY(-3px);
+  }
+
+  .operator-mark {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 1.1em;
+    border: 1px solid #83927f;
+    color: var(--color-neon-orange);
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
   }
 
   .operator-name {
-    font-size: 1.2rem;
+    font-size: 1.3rem;
     font-weight: 900;
     letter-spacing: 0.1em;
     color: var(--color-neon-cyan);
-    margin-bottom: 0.6em;
+    margin-bottom: 0.25em;
+  }
+
+  .operator-role {
+    margin-bottom: 1.1em;
+    color: #aeb8a9;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
 
   .operator-weapon {
-    font-size: 0.85rem;
-    color: #bbb;
-    margin-bottom: 0.4em;
+    font-size: 0.82rem;
+    color: #ddd9ca;
+    margin-bottom: 0.65em;
+  }
+
+  .operator-detail {
+    font-size: 0.72rem;
+    color: #aeb8a9;
+    line-height: 1.5;
+    margin-bottom: 0.65em;
   }
 
   .operator-gadget {
-    font-size: 0.8rem;
+    font-size: 0.7rem;
     color: var(--color-neon-orange);
     text-transform: uppercase;
     letter-spacing: 0.05em;
+  }
+
+  .menu-kicker {
+    margin: 0 0 0.9em;
+    color: #aeb8a9;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .menu-footnote {
+    margin-top: 1.4em;
+    color: #9aa59a;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
   }
 
   /* ========== ROUND HUD ========== */
@@ -685,8 +719,8 @@
     margin-bottom: 1em;
   }
 
-  #round-result-title.win { color: var(--color-neon-cyan); text-shadow: 0 0 16px var(--color-neon-cyan); }
-  #round-result-title.lose { color: var(--color-neon-orange); text-shadow: 0 0 16px var(--color-neon-orange); }
+  #round-result-title.win { color: var(--color-neon-cyan); }
+  #round-result-title.lose { color: var(--color-neon-orange); }
 
   #round-restart-button {
     border: none;
@@ -755,7 +789,7 @@
     height: 120px;
     margin: -60px 0 0 -60px;
     border-radius: 50%;
-    border: 2px solid rgba(0, 255, 255, 0.4);
+    border: 2px solid rgba(167, 199, 173, 0.4);
     background: rgba(0, 0, 0, 0.22);
     opacity: 0.45;
     pointer-events: none;
@@ -770,9 +804,9 @@
     height: 52px;
     margin: -26px 0 0 -26px;
     border-radius: 50%;
-    background: rgba(0, 255, 255, 0.35);
-    border: 2px solid rgba(0, 255, 255, 0.85);
-    box-shadow: 0 0 10px rgba(0, 255, 255, 0.35);
+    background: rgba(167, 199, 173, 0.35);
+    border: 2px solid rgba(167, 199, 173, 0.75);
+    box-shadow: 0 0 10px rgba(167, 199, 173, 0.2);
   }
 
   .touch-button {
@@ -803,11 +837,11 @@
   }
   .touch-button.pressed {
     transform: scale(0.93);
-    background: rgba(0, 255, 255, 0.3);
+    background: rgba(167, 199, 173, 0.3);
     border-color: var(--color-neon-cyan);
   }
   .touch-button.on {
-    background: rgba(0, 255, 255, 0.22);
+    background: rgba(167, 199, 173, 0.22);
     border-color: var(--color-neon-cyan);
     color: var(--color-neon-cyan);
   }
@@ -816,11 +850,11 @@
     --size: calc(var(--u) * 1.8);
     right: calc(var(--u) * 0.35 + var(--sr));
     bottom: calc(var(--u) * 0.35 + var(--sb));
-    border-color: rgba(255, 102, 0, 0.85);
-    background: rgba(255, 102, 0, 0.25);
+    border-color: rgba(215, 164, 91, 0.85);
+    background: rgba(215, 164, 91, 0.25);
     font-size: 0.8rem;
   }
-  #touch-fire-button.pressed { background: rgba(255, 102, 0, 0.55); border-color: #ff9955; }
+  #touch-fire-button.pressed { background: rgba(215, 164, 91, 0.55); border-color: #e5bf7c; }
   #touch-aim-button { --size: calc(var(--u) * 1.1); right: calc(var(--u) * 2.35 + var(--sr)); bottom: calc(var(--u) * 0.35 + var(--sb)); }
   #touch-reload-button { right: calc(var(--u) * 0.35 + var(--sr)); bottom: calc(var(--u) * 2.35 + var(--sb)); }
   #touch-melee-button { right: calc(var(--u) * 1.55 + var(--sr)); bottom: calc(var(--u) * 2.35 + var(--sb)); }
@@ -878,12 +912,12 @@
 
   /* Menus: shrink to fit short landscape screens and scroll if they still don't. */
   @media (max-height: 480px), (max-width: 720px) {
-    body.is-mobile #game-title { font-size: 2rem; margin-bottom: 0; }
-    body.is-mobile #game-subtitle { font-size: 0.8rem; margin-bottom: 1em; }
+    body.is-mobile .game-title { font-size: 2rem; margin-bottom: 0; }
+    body.is-mobile .game-subtitle { font-size: 0.8rem; margin-bottom: 1em; }
     body.is-mobile #mode-select-buttons,
-    body.is-mobile #operator-cards { gap: 0.6em; flex-wrap: wrap; justify-content: center; }
-    body.is-mobile .mode-card,
-    body.is-mobile .operator-card { width: 150px; padding: 0.9em 0.6em; }
+    body.is-mobile #operator-cards { grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.6em; }
+    body.is-mobile .mode-card { width: min(320px, 80vw); padding: 0.9em 0.6em; }
+    body.is-mobile .operator-card { min-width: 0; min-height: 190px; padding: 0.9em 0.6em; }
     body.is-mobile #main-menu-overlay,
     body.is-mobile #operator-select-overlay,
     body.is-mobile #click-to-play-overlay,
@@ -940,7 +974,7 @@
 
   <!-- Health (bottom-left) -->
   <div id="health-hud">
-    <span id="health-icon">&#10084;</span>
+    <span id="health-icon" aria-label="Integrity">+</span>
     <div id="health-bar-track"><div id="health-bar-fill"></div></div>
     <span id="health-number">100</span>
   </div>
@@ -981,17 +1015,17 @@
 
   <!-- Scoreboard, held open with Tab -->
   <div id="scoreboard">
-    <div class="sb-title">MISSION STATUS</div>
-    <div class="sb-row"><span>Operator</span><span id="sb-operator">--</span></div>
-    <div class="sb-row"><span>Defenders Remaining</span><span id="sb-enemies">--</span></div>
-    <div class="sb-row"><span>Bomb Status</span><span id="sb-bomb">--</span></div>
+    <div class="sb-title">FIELD REPORT</div>
+    <div class="sb-row"><span>Specialist</span><span id="sb-operator">--</span></div>
+    <div class="sb-row"><span>Hostiles</span><span id="sb-enemies">--</span></div>
+    <div class="sb-row"><span>Uplink</span><span id="sb-bomb">--</span></div>
     <div class="sb-row"><span>Round Phase</span><span id="sb-phase">--</span></div>
   </div>
 
-  <!-- Round phase / bomb timer readout -->
+  <!-- Round phase / uplink timer readout -->
   <div id="round-hud"></div>
 
-  <!-- Shown only while piloting a drone (spawn scouting or Recon's gadget) -->
+  <!-- Shown while piloting the pre-round survey drone -->
   <div id="drone-hint"></div>
 
   <!-- Touch controls (mobile only; hidden unless body.is-mobile.touch-active) -->
@@ -1016,7 +1050,7 @@
     <button class="touch-button" id="touch-gadget-button">GADGET</button>
     <button class="touch-button" id="touch-sprint-button">SPRINT</button>
     <button class="touch-button" id="touch-hop-button">HOP</button>
-    <button class="touch-button" id="touch-plant-button">PLANT</button>
+    <button class="touch-button" id="touch-plant-button">UPLOAD</button>
   </div>
 
   <!-- Shown over everything on a phone held in portrait -->
@@ -1025,58 +1059,61 @@
     <div>ROTATE YOUR DEVICE TO LANDSCAPE</div>
   </div>
 
-  <!-- Bomb-plant progress bar (shown only while holding G at the site) -->
+  <!-- Data upload progress bar (shown only while holding G at the site) -->
   <div id="plant-progress-container">
-    <div id="plant-progress-label">PLANTING BOMB…</div>
+    <div id="plant-progress-label">UPLOADING DATA…</div>
     <div id="plant-progress-track"><div id="plant-progress-bar"></div></div>
   </div>
 
-  <!-- Main menu, shown before anything else: choose Online or vs Bots -->
+  <!-- Main menu -->
   <div id="main-menu-overlay">
-    <div id="game-title">POLY-SIEGE</div>
-    <div id="game-subtitle">Operation Omega</div>
+    <div class="game-title">FARLINE</div>
+    <div class="game-subtitle">Field Operations</div>
+    <div class="menu-kicker">TACTICAL TRAINING / LOWLAND RANGE</div>
     <div id="mode-select-buttons">
-      <button class="mode-card" id="mode-online-button">
-        <div class="mode-name">ONLINE</div>
-        <div class="mode-desc">Play against other players</div>
-      </button>
       <button class="mode-card" id="mode-bots-button">
-        <div class="mode-name">VS BOTS</div>
-        <div class="mode-desc">Play solo against AI defenders</div>
+        <div class="mode-name">SOLO DRILL</div>
+        <div class="mode-desc">Deploy into an objective round against AI defenders.</div>
       </button>
     </div>
-    <div id="online-unavailable-panel">
-      <div id="online-unavailable-text">
-        Online multiplayer needs a matchmaking server to find and connect you with
-        other players, and this is a standalone build with no backend — so there's
-        no one to match you with right now.<br /><br />
-        Try <b>VS BOTS</b> instead.
-      </div>
-      <button class="prompt-box" id="online-back-button">Back</button>
-    </div>
+    <div class="menu-footnote">OFFLINE BUILD &nbsp; / &nbsp; AI OPPOSITION</div>
   </div>
 
-  <!-- Operator select, shown after choosing VS BOTS -->
+  <!-- Operative selection, shown after choosing Solo Drill -->
   <div id="operator-select-overlay">
-    <div id="game-title">POLY-SIEGE</div>
-    <div id="game-subtitle">Select Your Operator</div>
+    <div class="game-title">FARLINE</div>
+    <div class="game-subtitle">Choose a field specialist</div>
+    <div class="menu-kicker">ONE SPECIALIST / ONE FIELD TOOL / ONE ROUND</div>
     <div id="operator-cards">
-      <button class="operator-card" data-operator="assault">
-        <div class="operator-name">ASSAULT</div>
-        <div class="operator-weapon">Rifle · 30 rounds</div>
-        <div class="operator-gadget">Breaching Charge (F)</div>
+      <button class="operator-card" data-operator="mica" aria-label="Select Mica, carbine specialist with a field patch">
+        <div class="operator-mark" aria-hidden="true">M</div>
+        <div class="operator-name">MICA</div>
+        <div class="operator-role">Field technician</div>
+        <div class="operator-weapon">Trail carbine · 28 rounds</div>
+        <div class="operator-detail">Steady mid-range fire with a compact profile.</div>
+        <div class="operator-gadget">Field Patch (F)</div>
+        <div class="operator-detail">Restore up to 35 integrity once per round.</div>
       </button>
-      <button class="operator-card" data-operator="recon">
-        <div class="operator-name">RECON</div>
-        <div class="operator-weapon">SMG · 25 rounds</div>
-        <div class="operator-gadget">Recon Drone (F)</div>
+      <button class="operator-card" data-operator="relay" aria-label="Select Relay, survey specialist with a contact pulse">
+        <div class="operator-mark" aria-hidden="true">R</div>
+        <div class="operator-name">RELAY</div>
+        <div class="operator-role">Signal analyst</div>
+        <div class="operator-weapon">Compact SMG · 24 rounds</div>
+        <div class="operator-detail">Fast handling for close interior routes.</div>
+        <div class="operator-gadget">Survey Pulse (F)</div>
+        <div class="operator-detail">Highlight defenders within 12 metres for 8 seconds.</div>
       </button>
-      <button class="operator-card" data-operator="support">
-        <div class="operator-name">SUPPORT</div>
-        <div class="operator-weapon">Shotgun · 8 shells</div>
-        <div class="operator-gadget">Deployable Shield (F)</div>
+      <button class="operator-card" data-operator="kestrel" aria-label="Select Kestrel, close-range specialist with folding cover">
+        <div class="operator-mark" aria-hidden="true">K</div>
+        <div class="operator-name">KESTREL</div>
+        <div class="operator-role">Entry specialist</div>
+        <div class="operator-weapon">Scattergun · 6 shells</div>
+        <div class="operator-detail">Heavy close-range spread with deliberate pacing.</div>
+        <div class="operator-gadget">Folding Cover (F)</div>
+        <div class="operator-detail">Deploy waist-high ballistic cover once per round.</div>
       </button>
     </div>
+    <div class="menu-footnote">Selecting a specialist starts the 30-second survey phase.</div>
   </div>
 
   <!-- Round-over banner with a restart button -->
@@ -1087,18 +1124,18 @@
 
   <!-- Click-to-play overlay, shown before pointer lock is acquired -->
   <div id="click-to-play-overlay">
-    <div id="game-title">POLY-SIEGE</div>
-    <div id="game-subtitle">Operation Omega</div>
-    <div class="prompt-box">Click to Play</div>
+    <div class="game-title">FARLINE</div>
+    <div class="game-subtitle">Field Operations</div>
+    <div class="prompt-box">Enter Field</div>
     <div id="controls-hint">
-      You start each round scouting from a drone — <b>WASD</b> Fly, <b>Space</b> Hop, <b>Shift</b> Boost — until the timer deploys you in<br>
+      Survey the site from a drone — <b>WASD</b> Fly, <b>Space</b> Hop, <b>Shift</b> Boost — then deploy when the timer ends<br>
       <b>WASD</b> Move &nbsp;|&nbsp; <b>Mouse</b> Look &nbsp;|&nbsp; <b>Shift</b> Sprint &nbsp;|&nbsp; <b>C</b> Crouch (toggle)<br>
       <b>Q / E</b> Lean (toggle) &nbsp;|&nbsp; <b>LMB</b> Fire &nbsp;|&nbsp; <b>RMB</b> Aim &nbsp;|&nbsp; <b>R</b> Reload<br>
-      <b>F</b> Gadget &nbsp;|&nbsp; <b>G</b> Plant Bomb &nbsp;|&nbsp; <b>V</b> Melee &nbsp;|&nbsp; <b>Esc</b> Release Cursor
+      <b>F</b> Field Tool &nbsp;|&nbsp; <b>G</b> Upload Data &nbsp;|&nbsp; <b>V</b> Melee &nbsp;|&nbsp; <b>Esc</b> Release Cursor
     </div>
     <div id="controls-hint-mobile">
       <b>Left thumb</b> Move &nbsp;|&nbsp; <b>Drag anywhere else</b> Look<br>
-      <b>FIRE</b> &nbsp;<b>AIM</b> (toggle) &nbsp;<b>RELOAD</b> &nbsp;<b>MELEE</b> &nbsp;<b>GADGET</b> &nbsp;<b>PLANT</b> (hold)<br>
+      <b>FIRE</b> &nbsp;<b>AIM</b> (toggle) &nbsp;<b>RELOAD</b> &nbsp;<b>MELEE</b> &nbsp;<b>FIELD TOOL</b> &nbsp;<b>UPLOAD</b> (hold)<br>
       Scouting drone: <b>HOP</b> and <b>SPRINT</b> (boost)
     </div>
   </div>
@@ -1216,52 +1253,52 @@ const CONFIG = {
   },
 };
 
-// ---- Operators ----
+// ---- Field specialists ----
 // Three selectable loadouts. magazineSize/reserveAmmoMax/roundsPerMinute/
 // reloadTime/damage override the CONFIG.WEAPON defaults above (which
 // remain as the shared "feel" constants — recoil, ADS, bullet visuals,
-// reload animation — common to every operator's rifle-shaped gun model).
-// pelletCount/pelletSpread let Support's shotgun fire multiple raycasts
+// reload animation — common to every specialist's weapon model).
+// pelletCount/pelletSpread let Kestrel's scattergun fire multiple raycasts
 // per shot instead of one. `gadget` is the ability bound to F.
 CONFIG.OPERATORS = {
-  assault: {
-    label: 'Assault',
-    weaponName: 'Rifle',
-    magazineSize: 30,
-    reserveAmmoMax: 90,
-    roundsPerMinute: 700,
+  mica: {
+    label: 'Mica',
+    weaponName: 'Trail Carbine',
+    magazineSize: 28,
+    reserveAmmoMax: 84,
+    roundsPerMinute: 650,
     reloadTime: 2.0,
-    damage: 25,
+    damage: 24,
     pelletCount: 1,
     pelletSpread: 0,
-    gadget: 'breach',
-    gadgetLabel: 'Breaching Charge',
+    gadget: 'patch',
+    gadgetLabel: 'Field Patch',
   },
-  recon: {
-    label: 'Recon',
-    weaponName: 'SMG',
-    magazineSize: 25,
-    reserveAmmoMax: 75,
-    roundsPerMinute: 900,
+  relay: {
+    label: 'Relay',
+    weaponName: 'Compact SMG',
+    magazineSize: 24,
+    reserveAmmoMax: 72,
+    roundsPerMinute: 850,
     reloadTime: 1.6,
-    damage: 18,
+    damage: 17,
     pelletCount: 1,
     pelletSpread: 0,
-    gadget: 'drone',
-    gadgetLabel: 'Recon Drone',
+    gadget: 'survey',
+    gadgetLabel: 'Survey Pulse',
   },
-  support: {
-    label: 'Support',
-    weaponName: 'Shotgun',
-    magazineSize: 8,
-    reserveAmmoMax: 32,
-    roundsPerMinute: 60,
-    reloadTime: 2.6,
+  kestrel: {
+    label: 'Kestrel',
+    weaponName: 'Scattergun',
+    magazineSize: 6,
+    reserveAmmoMax: 24,
+    roundsPerMinute: 75,
+    reloadTime: 2.8,
     damage: 10, // per pellet — 8 pellets in a full hit is 80, close range only
     pelletCount: 8,
     pelletSpread: THREE.MathUtils.degToRad(6),
-    gadget: 'shield',
-    gadgetLabel: 'Deployable Shield',
+    gadget: 'cover',
+    gadgetLabel: 'Folding Cover',
   },
 };
 
@@ -1494,10 +1531,8 @@ function onKeyDown(event) {
     if (event.code === 'KeyC') isCrouchToggled = !isCrouchToggled;
     if (event.code === 'KeyQ') leanDirection = leanDirection === -1 ? 0 : -1;
     if (event.code === 'KeyE') leanDirection = leanDirection === 1 ? 0 : 1;
-    // The spec's default bindings put the operator gadget on Q and
-    // interact on E, but Q/E are already lean here (per an earlier,
-    // explicit request), so the gadget and bomb-plant interact are on F
-    // and G instead — see the controls hint in the Click to Play overlay.
+    // Q/E remain dedicated to leaning, so the field tool and data upload
+    // actions use F and G — see the controls hint in the entry overlay.
     if (event.code === 'KeyF') useGadget();
     if (event.code === 'KeyV') useMelee();
   }
@@ -1532,7 +1567,7 @@ let dronePitch = 0;
 function applyLookDelta(movementX, movementY) {
   if (!pointerIsLocked) return;
 
-  // Aiming down sights halves mouse sensitivity, per the R6-style ADS spec.
+  // Aiming down sights halves mouse sensitivity for steadier shots.
   const sensitivity = mouseSensitivity * (isAiming ? CONFIG.WEAPON.ADS_SENSITIVITY_MULTIPLIER : 1);
 
   if (isPilotingDrone && droneCamera) {
@@ -1733,7 +1768,7 @@ function updatePlayerMovement(deltaTime) {
 }
 
 // ---- Leaning (Q / E) ----
-// A Rainbow-Six-style peek: Q/E toggle a lean left/right (pressing the
+// Tactical leaning: Q/E toggle a lean left/right (pressing the
 // same key again, or the opposite key, returns you upright), tilting the
 // camera's roll and sliding it sideways in local space so the player can
 // look around a corner without exposing their whole body. Smoothly lerps
@@ -1755,9 +1790,9 @@ function updateLean(deltaTime) {
 // Raycast hitscan shooting from screen center, magazine/reserve ammo,
 // timed reload, recoil (vertical kick + random horizontal sway that
 // recovers back toward center), a low-poly view-model gun, and
-// Rainbow-Six-style aim-down-sights (right mouse: zooms FOV, centers the
-// gun, slows the mouse, and tightens recoil). Only one weapon profile for
-// now — the three Operator classes (Step 6) will swap these stats.
+// aim-down-sights (right mouse: zooms FOV, centers the gun, slows mouse
+// movement, and tightens recoil). Selected specialist profiles set the
+// weapon statistics.
 
 // ---- View model (gun mesh) ----
 // A simple low-poly rifle built from primitives and parented directly to
@@ -1766,8 +1801,8 @@ function updateLean(deltaTime) {
 // zooms in when aiming — see updateADS().
 const gunBodyMaterial = new THREE.MeshStandardMaterial({ color: 0x2f2f2f, flatShading: true, roughness: 0.7 });
 const gunAccentMaterial = new THREE.MeshStandardMaterial({
-  color: 0x00ffff,
-  emissive: 0x00ffff,
+  color: 0xa7c7ad,
+  emissive: 0x536d58,
   emissiveIntensity: 0.6,
   flatShading: true,
 });
@@ -1969,7 +2004,7 @@ function updateADS(deltaTime) {
 
 // ---- Ammo / firing state ----
 
-let currentOperator = 'assault';
+let currentOperator = 'mica';
 function getProfile() {
   return CONFIG.OPERATORS[currentOperator];
 }
@@ -2101,15 +2136,10 @@ function fireWeapon() {
           : CONFIG.ENEMY.TORSO_DAMAGE_MULTIPLIER;
         enemyOwner.takeDamage(profile.damage * multiplier);
       } else if (hit.object.userData.isDoor) {
-        // Closed door walls: a shotgun pellet instabreaks it outright;
-        // any other weapon needs exactly BULLET_HITS_TO_BREAK individual
-        // bullet hits, regardless of that weapon's per-shot damage number.
-        damageDoor(hit.object.userData.doorState, profile.pelletCount > 1 ? 'shotgun' : 'bullet');
+        damageDoor(hit.object.userData.doorState, profile.damage);
+      } else if (hit.object.userData.destructible) {
+        damageDestructibleWall(hit.object, profile.damage);
       }
-      // Destructible (breach) walls are deliberately immune to gunfire —
-      // only Assault's Breaching Charge (useGadgetBreach) can bring them
-      // down. Bullets still stop dead against them like any other wall;
-      // they just don't chip away at wallMesh.userData.health.
     }
 
     // Tracer rides the same ray as the hitscan, starting just ahead of
@@ -2128,7 +2158,7 @@ function fireWeapon() {
   muzzleFlashTimeRemaining = CONFIG.WEAPON.MUZZLE_FLASH_DURATION;
 
   // Recoil kick: pushes aim up, sways randomly left/right. Tighter while
-  // aiming down sights, per the R6-style ADS spec.
+  // aiming down sights, per the weapon tuning profile.
   const recoilMultiplier = isAiming ? CONFIG.WEAPON.ADS_RECOIL_MULTIPLIER : 1;
   recoilPitch += CONFIG.WEAPON.RECOIL_KICK * recoilMultiplier;
   recoilYaw += (Math.random() - 0.5) * 2 * CONFIG.WEAPON.HORIZONTAL_SWAY * recoilMultiplier;
@@ -2343,10 +2373,10 @@ class Enemy {
   // 4x so it one-shots), torso, and limbs (arms + legs).
   _buildMesh() {
     const uniformMaterial = new THREE.MeshStandardMaterial({
-      color: 0xff6600, // neon-orange enemy accent per the art direction
+      color: 0xb9794d,
       flatShading: true,
       roughness: 0.6,
-      emissive: 0x552200,
+      emissive: 0x352014,
       emissiveIntensity: 0.25,
     });
 
@@ -2370,6 +2400,15 @@ class Enemy {
       this[part.key] = mesh;
       enemyHitboxMeshes.push(mesh);
     }
+
+    this.surveyMarker = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.13),
+      new THREE.MeshBasicMaterial({ color: 0xd7a45b, depthTest: false })
+    );
+    this.surveyMarker.position.set(0, 2.1, 0);
+    this.surveyMarker.renderOrder = 20;
+    this.surveyMarker.visible = false;
+    this.group.add(this.surveyMarker);
   }
 
   // Moves toward targetPos at MOVE_SPEED (clamped so it never overshoots),
@@ -2574,7 +2613,6 @@ class Enemy {
       this._updateRagdoll(deltaTime);
       return;
     }
-
     const canSeePlayer = this._canSeePlayer();
     switch (this.state) {
       case ENEMY_STATE.PATROL:
@@ -2636,10 +2674,10 @@ CONFIG.WALL = {
   DEBRIS_SPEED: 3.5,
 };
 CONFIG.DOOR_WALL = {
-  SEGMENT_COUNT: 3, // visual chunks — one is removed per melee hit
-  MELEE_HITS_TO_BREAK: 3,
-  BULLET_HITS_TO_BREAK: 27, // exact bullet count, independent of weapon damage
-  GREEN_COLOR: 0x1fcc4a,
+  SEGMENT_COUNT: 3,
+  HEALTH: 120,
+  MELEE_DAMAGE: 40,
+  COLOR: 0x637b63,
 };
 CONFIG.MELEE_RANGE = 2.2;
 CONFIG.MELEE_COOLDOWN = 0.6; // seconds between swings
@@ -2776,26 +2814,21 @@ function addCoverCrate(x, z, floorY) {
 }
 
 const doorMaterial = new THREE.MeshStandardMaterial({
-  color: CONFIG.DOOR_WALL.GREEN_COLOR,
+  color: CONFIG.DOOR_WALL.COLOR,
   flatShading: true,
   roughness: 0.6,
-  emissive: 0x0a3d1a,
+  emissive: 0x18251a,
   emissiveIntensity: 0.3,
 });
 const doorWalls = []; // every doorState, so updateDoorVisuals()-type code could scan them later if needed
 
-// Fills a door-sized opening with a closed, breakable green wall instead
-// of leaving it open — built as SEGMENT_COUNT stacked bands (axis 'x' for
-// an opening in a wall running along X, 'z' for one running along Z) so a
-// melee hit can visibly knock one band out at a time. All three segments
-// share one `doorState` (melee/bullet hit counters + the list of segments
-// still standing) via userData, so hitting any part of the door damages
-// the same shared counters.
+// Fills an opening with a segmented field barrier. Each weapon impact
+// reduces its shared durability; damage removes bands in visible stages.
 function buildDoorWall(axis, fixedCoord, gapStart, gapEnd, baseY, height) {
   const segmentHeight = height / CONFIG.DOOR_WALL.SEGMENT_COUNT;
   const span = gapEnd - gapStart;
   const center = (gapStart + gapEnd) / 2;
-  const doorState = { meleeHits: 0, bulletHits: 0, segments: [] };
+  const doorState = { health: CONFIG.DOOR_WALL.HEALTH, segments: [] };
 
   for (let i = 0; i < CONFIG.DOOR_WALL.SEGMENT_COUNT; i++) {
     const segmentY = baseY + segmentHeight * (i + 0.5);
@@ -2838,7 +2871,7 @@ function buildKillhouse() {
   addOpeningFrameAlongZ(X_MAX, -13, -9, 0, FLOOR_HEIGHT);
 
   // The main entrance is a closed door, not an open gap — fill it with a
-  // breakable green door wall (melee with V, or shoot/shotgun it down).
+  // breakable field barrier that yields to sustained damage.
   // Windows stay open as before.
   buildDoorWall('x', Z_MAX, -1, 1, 0, FLOOR_HEIGHT);
 
@@ -2915,12 +2948,12 @@ function buildKillhouse() {
 
   // ---- Spawn marker and bomb site ----
   const markerGeometry = new THREE.CircleGeometry(0.6, 16);
-  const attackerMarker = new THREE.Mesh(markerGeometry, new THREE.MeshBasicMaterial({ color: 0x00ffff, transparent: true, opacity: 0.5 }));
+  const attackerMarker = new THREE.Mesh(markerGeometry, new THREE.MeshBasicMaterial({ color: 0xa7c7ad, transparent: true, opacity: 0.5 }));
   attackerMarker.rotation.x = -Math.PI / 2;
   attackerMarker.position.set(CONFIG.PLAYER_SPAWN.x, 0.02, CONFIG.PLAYER_SPAWN.z);
   scene.add(attackerMarker);
 
-  const bombSiteMarker = new THREE.Mesh(markerGeometry, new THREE.MeshBasicMaterial({ color: 0xff6600, transparent: true, opacity: 0.5 }));
+  const bombSiteMarker = new THREE.Mesh(markerGeometry, new THREE.MeshBasicMaterial({ color: 0xd7a45b, transparent: true, opacity: 0.5 }));
   bombSiteMarker.rotation.x = -Math.PI / 2;
   bombSiteMarker.position.copy(bombSitePosition).setY(0.02);
   scene.add(bombSiteMarker);
@@ -2957,11 +2990,7 @@ new Enemy(new THREE.Vector3(4, 0, -14));
 new Enemy(new THREE.Vector3(-4, 0, -9));
 
 // ========== DESTRUCTION SYSTEM ==========
-// Destructible ("breach") walls are immune to gunfire by design — the
-// only way to bring one down is Assault's Breaching Charge gadget
-// (useGadgetBreach), which destroys it outright. destroyWall() below
-// removes it from the scene and both collision lists, and spawns a small
-// burst of debris cubes with simple gravity.
+// Reinforced panels lose health under weapon fire, then break into debris.
 
 const activeDebris = [];
 
@@ -2975,6 +3004,15 @@ function destroyWall(wallMesh) {
   spawnDebris(wallMesh.position, wallMesh.geometry.parameters);
 }
 
+function damageDestructibleWall(wallMesh, damage) {
+  if (!wallMesh.userData.destructible || wallMesh.userData.health <= 0) return;
+  wallMesh.userData.health -= damage;
+  if (wallMesh.userData.health <= 0) {
+    wallMesh.userData.destructible = false;
+    destroyWall(wallMesh);
+  }
+}
+
 // Removes one standing segment of a door (last one in the array) and lets
 // the Destruction System's normal debris burst play at its position —
 // this is the "a piece of the wall comes off" feedback on every hit.
@@ -2984,35 +3022,14 @@ function removeOneDoorSegment(doorState) {
   destroyWall(segment);
 }
 
-// Applies one hit of a given type to a door's shared state:
-//  - 'melee': one of CONFIG.DOOR_WALL.MELEE_HITS_TO_BREAK (each removes a segment)
-//  - 'bullet': one of CONFIG.DOOR_WALL.BULLET_HITS_TO_BREAK (every Nth bullet removes a segment)
-//  - 'shotgun': a single pellet instantly clears every remaining segment
-function damageDoor(doorState, hitType) {
+// Reduces barrier durability and removes one visible band per damage tier.
+function damageDoor(doorState, damage) {
   if (!doorState || doorState.segments.length === 0) return;
-
-  if (hitType === 'shotgun') {
-    while (doorState.segments.length > 0) removeOneDoorSegment(doorState);
-    return;
-  }
-
-  if (hitType === 'melee') {
-    doorState.meleeHits++;
-    removeOneDoorSegment(doorState);
-    return;
-  }
-
-  // 'bullet': exactly BULLET_HITS_TO_BREAK total bullets fully clears the
-  // door, with a segment knocked out every BULLET_HITS_TO_BREAK/SEGMENT_COUNT
-  // hits so it visibly breaks apart in stages rather than vanishing at once.
-  doorState.bulletHits++;
-  const hitsPerSegment = CONFIG.DOOR_WALL.BULLET_HITS_TO_BREAK / CONFIG.DOOR_WALL.SEGMENT_COUNT;
-  const segmentsThatShouldBeGone = Math.min(
-    CONFIG.DOOR_WALL.SEGMENT_COUNT,
-    Math.floor(doorState.bulletHits / hitsPerSegment)
+  doorState.health = Math.max(0, doorState.health - damage);
+  const bandsRemaining = Math.ceil(
+    (doorState.health / CONFIG.DOOR_WALL.HEALTH) * CONFIG.DOOR_WALL.SEGMENT_COUNT
   );
-  const segmentsCurrentlyGone = CONFIG.DOOR_WALL.SEGMENT_COUNT - doorState.segments.length;
-  for (let i = segmentsCurrentlyGone; i < segmentsThatShouldBeGone; i++) {
+  while (doorState.segments.length > bandsRemaining) {
     removeOneDoorSegment(doorState);
   }
 }
@@ -3090,32 +3107,40 @@ let defuseProgress = 0;
 let bombMesh = null;
 let bombLight = null;
 
-// Gadgets: breach and shield are one-use-per-round; the drone is a free toggle.
-let breachChargeAvailable = true;
-let shieldAvailable = true;
-let deployedShieldMesh = null;
-const shieldMaterial = new THREE.MeshStandardMaterial({ color: 0x2a4a5a, flatShading: true, roughness: 0.4 });
+// Each selected specialist has one field tool per round.
+let fieldPatchAvailable = true;
+let surveyPulseAvailable = true;
+let surveyPulseTimeRemaining = 0;
+let foldingCoverAvailable = true;
+let deployedCoverMesh = null;
+const coverMaterial = new THREE.MeshStandardMaterial({ color: 0x58675d, flatShading: true, roughness: 0.75 });
+const coverAccentMaterial = new THREE.MeshStandardMaterial({
+  color: 0xd7a45b,
+  emissive: 0x4c3920,
+  flatShading: true,
+  roughness: 0.55,
+});
 
 let isDroneDeployed = false;
 let isPilotingDrone = false;
 let droneMesh = null;
 let droneCamera = null;
-let droneMode = null; // null | 'spawn' (attacker scouting phase) | 'recon' (Recon's gadget)
+let droneMode = null; // null | 'spawn' (attacker scouting phase)
 let droneVerticalVelocity = 0;
 let droneJumpCooldownRemaining = 0;
 let isDroneGrounded = false;
 const droneGroundRaycaster = new THREE.Raycaster();
 const droneBodyMaterial = new THREE.MeshStandardMaterial({ color: 0x1c1c1c, flatShading: true, roughness: 0.4, metalness: 0.4 });
 const droneAccentMaterial = new THREE.MeshStandardMaterial({
-  color: 0x00ffff,
-  emissive: 0x00ffff,
+  color: 0xa7c7ad,
+  emissive: 0x536d58,
   emissiveIntensity: 0.9,
   flatShading: true,
 });
 
 // Builds a small low-poly quadcopter: a flattened body, four arms each
 // ending in a spinning rotor blade, and a glowing underside light. Used
-// for both the attacker spawn-in scouting drone and Recon's gadget drone.
+// for the pre-round site survey.
 function buildDroneModel() {
   const group = new THREE.Group();
 
@@ -3150,7 +3175,7 @@ function buildDroneModel() {
   belly.position.set(0, -0.06, 0.06);
   group.add(belly);
 
-  const droneLight = new THREE.PointLight(0x00ffff, 1.1, 4.5);
+  const droneLight = new THREE.PointLight(0xa7c7ad, 1.1, 4.5);
   droneLight.position.set(0, -0.05, 0);
   group.add(droneLight);
 
@@ -3166,20 +3191,10 @@ function buildDroneModel() {
 
 // HUD elements this section drives.
 const mainMenuOverlay = document.getElementById('main-menu-overlay');
-const modeOnlineButton = document.getElementById('mode-online-button');
 const modeBotsButton = document.getElementById('mode-bots-button');
-const onlineUnavailablePanel = document.getElementById('online-unavailable-panel');
-const onlineBackButton = document.getElementById('online-back-button');
 const operatorSelectOverlay = document.getElementById('operator-select-overlay');
 
-// ---- Main menu: Online (unavailable — no backend in this standalone
-// build) vs Bots (the existing AI-defender game). ----
-modeOnlineButton.addEventListener('click', () => {
-  onlineUnavailablePanel.classList.add('visible');
-});
-onlineBackButton.addEventListener('click', () => {
-  onlineUnavailablePanel.classList.remove('visible');
-});
+// ---- Main menu: the standalone build supports offline drills against bots. ----
 modeBotsButton.addEventListener('click', () => {
   mainMenuOverlay.style.display = 'none';
   operatorSelectOverlay.style.display = 'flex';
@@ -3206,9 +3221,11 @@ function applyOperatorLoadout(operatorKey) {
   meleeCooldownRemaining = 0;
   knifeGroup.visible = false;
   gunGroup.visible = true;
-  breachChargeAvailable = true;
-  shieldAvailable = true;
-  removeShield();
+  fieldPatchAvailable = true;
+  surveyPulseAvailable = true;
+  surveyPulseTimeRemaining = 0;
+  foldingCoverAvailable = true;
+  removeFoldingCover();
   despawnDrone();
 }
 
@@ -3236,7 +3253,7 @@ function endRound(result) {
   roundPhase = 'over';
   roundResult = result;
   releaseGameLock();
-  roundResultTitleEl.textContent = result === 'attackers' ? 'ATTACKERS WIN' : 'DEFENDERS WIN';
+  roundResultTitleEl.textContent = result === 'attackers' ? 'FIELD TEAM WINS' : 'SITE TEAM WINS';
   roundResultTitleEl.className = result === 'attackers' ? 'win' : 'lose';
   roundOverOverlay.classList.add('visible');
 }
@@ -3314,8 +3331,8 @@ function updateBombPlanting(deltaTime) {
   }
 }
 
-// Marks the bomb planted, starts its fuse, and drops a small blinking
-// bomb model at the site.
+// Marks the uplink planted, starts its timer, and drops a blinking relay
+// case at the site.
 function plantBomb() {
   isBombPlanted = true;
   isPlanting = false;
@@ -3330,7 +3347,7 @@ function plantBomb() {
   );
   bombLight = new THREE.Mesh(
     new THREE.SphereGeometry(0.05, 8, 8),
-    new THREE.MeshBasicMaterial({ color: 0xff0000, transparent: true })
+    new THREE.MeshBasicMaterial({ color: 0xd7a45b, transparent: true })
   );
   bombLight.position.y = 0.12;
   bombMesh.add(base, bombLight);
@@ -3338,7 +3355,7 @@ function plantBomb() {
   scene.add(bombMesh);
 }
 
-// Blinks the planted bomb's light faster as the fuse runs down. Purely cosmetic.
+// Blinks the uplink case faster as its timer runs down.
 function updateBombVisuals() {
   if (!isBombPlanted || !bombLight) return;
   const urgency = 1 - THREE.MathUtils.clamp(bombFuseRemaining / CONFIG.ROUND.BOMB_FUSE_TIME, 0, 1);
@@ -3348,10 +3365,10 @@ function updateBombVisuals() {
 
 function updateRoundHud() {
   if (roundPhase === 'prep') {
-    const label = droneMode === 'spawn' ? 'SCOUTING PHASE' : 'PREP PHASE';
+    const label = droneMode === 'spawn' ? 'SITE SURVEY' : 'DEPLOYMENT PHASE';
     roundHudEl.textContent = `${label} — ${Math.ceil(prepTimeRemaining)}s`;
   } else if (roundPhase === 'action') {
-    roundHudEl.textContent = isBombPlanted ? `BOMB ARMED — ${Math.ceil(Math.max(0, bombFuseRemaining))}s` : 'ACTION PHASE — Eliminate all defenders or plant the bomb';
+    roundHudEl.textContent = isBombPlanted ? `UPLINK ACTIVE — ${Math.ceil(Math.max(0, bombFuseRemaining))}s` : 'FIELD PHASE — Eliminate hostiles or upload the data';
   } else {
     roundHudEl.textContent = '';
   }
@@ -3366,35 +3383,48 @@ function updatePlantProgressUI() {
   }
 }
 
-// ---- Gadgets ----
-// Dispatches F to whichever gadget the current operator carries. Usable
-// during Prep (per the spec: "Defenders can place gadgets" during prep —
-// here it's the player's own gadget, but the same window applies) as well
-// as during the Action Phase.
+// ---- Field tools ----
+// Dispatches F to the selected specialist's once-per-round tool.
 function useGadget() {
-  // No early deploy: while still in the attacker spawn-drone phase, F (and
-  // every other action) is locked out — the scouting phase must run its
-  // full course before the player can deploy into their body and play.
   if (isPilotingDrone && droneMode === 'spawn') return;
   if ((roundPhase !== 'prep' && roundPhase !== 'action') || isPlayerDead) return;
   const gadget = getProfile().gadget;
-  if (gadget === 'breach') useGadgetBreach();
-  else if (gadget === 'shield') useGadgetShield();
-  else if (gadget === 'drone') useGadgetDrone();
+  if (gadget === 'patch') useFieldPatch();
+  else if (gadget === 'survey') useSurveyPulse();
+  else if (gadget === 'cover') useFoldingCover();
 }
 
 function getGadgetStatusText() {
   const gadget = getProfile().gadget;
-  if (gadget === 'breach') return breachChargeAvailable ? 'Breach: READY' : 'Breach: USED';
-  if (gadget === 'shield') return shieldAvailable ? 'Shield: READY' : 'Shield: DEPLOYED';
-  if (gadget === 'drone') return isPilotingDrone ? 'Drone: PILOTING' : isDroneDeployed ? 'Drone: DEPLOYED' : 'Drone: READY';
+  if (gadget === 'patch') return fieldPatchAvailable ? 'FIELD PATCH: READY' : 'FIELD PATCH: USED';
+  if (gadget === 'survey') {
+    if (surveyPulseTimeRemaining > 0) {
+      const contacts = enemies.filter(
+        (enemy) => enemy.state !== ENEMY_STATE.DEAD && enemy.group.position.distanceTo(playerRig.position) <= 12
+      ).length;
+      return `SURVEY: ${contacts} CONTACT${contacts === 1 ? '' : 'S'} · ${Math.ceil(surveyPulseTimeRemaining)}s`;
+    }
+    return surveyPulseAvailable ? 'SURVEY PULSE: READY' : 'SURVEY PULSE: COMPLETE';
+  }
+  if (gadget === 'cover') return foldingCoverAvailable ? 'FOLDING COVER: READY' : 'FOLDING COVER: DEPLOYED';
   return '--';
+}
+
+function updateGadgetTimers(deltaTime) {
+  if (surveyPulseTimeRemaining > 0) {
+    surveyPulseTimeRemaining = Math.max(0, surveyPulseTimeRemaining - deltaTime);
+  }
+  for (const enemy of enemies) {
+    enemy.surveyMarker.visible =
+      surveyPulseTimeRemaining > 0 &&
+      enemy.state !== ENEMY_STATE.DEAD &&
+      enemy.group.position.distanceTo(playerRig.position) <= 12;
+  }
 }
 
 // ---- Melee (V) ----
 // A short-range forward raycast, on a small cooldown so it can't be
-// spammed. Currently only does something against door walls (3 hits to
-// break one) — it doesn't harm enemies in this build. Plays a knife
+// spammed. It damages field barriers but doesn't harm enemies. Plays a knife
 // swing view-model animation for the duration of the attack.
 const meleeRaycaster = new THREE.Raycaster();
 let meleeCooldownRemaining = 0;
@@ -3419,7 +3449,7 @@ function useMelee() {
   if (hits.length > 0) {
     const hit = hits[0];
     if (hit.object.userData.isDoor) {
-      damageDoor(hit.object.userData.doorState, 'melee');
+      damageDoor(hit.object.userData.doorState, CONFIG.DOOR_WALL.MELEE_DAMAGE);
     }
   }
 }
@@ -3470,61 +3500,75 @@ function updateMeleeCooldown(deltaTime) {
   }
 }
 
-// Assault: destroys the nearest destructible wall within 3m, instantly. One charge per round.
-function useGadgetBreach() {
-  if (!breachChargeAvailable) return;
-  let nearestWall = null;
-  let nearestDistance = 3; // max range in meters
-  for (const wall of wallColliders) {
-    if (!wall.userData.destructible || wall.userData.health <= 0) continue;
-    const distance = wall.position.distanceTo(playerRig.position);
-    if (distance < nearestDistance) {
-      nearestDistance = distance;
-      nearestWall = wall;
-    }
-  }
-  if (nearestWall) {
-    destroyWall(nearestWall);
-    breachChargeAvailable = false;
-  }
+// Mica restores up to 35 integrity once per round.
+function useFieldPatch() {
+  if (!fieldPatchAvailable || playerHealth >= CONFIG.PLAYER_MAX_HEALTH) return;
+  playerHealth = Math.min(CONFIG.PLAYER_MAX_HEALTH, playerHealth + 35);
+  fieldPatchAvailable = false;
 }
 
-// Support: drops a bullet-blocking panel ~1.5m ahead, snapped to whichever
-// world axis the player is roughly facing (keeps it axis-aligned so the
-// same static-AABB wall-collider math used everywhere else still applies
-// to it). One shield per round.
-function useGadgetShield() {
-  if (!shieldAvailable) return;
+// Relay gets a short count of living defenders within the pulse radius.
+function useSurveyPulse() {
+  if (!surveyPulseAvailable) return;
+  surveyPulseAvailable = false;
+  surveyPulseTimeRemaining = 8;
+}
+
+// Kestrel deploys short ballistic cover ahead, aligned to the nearest
+// world axis so it uses the same dependable collision rules as level walls.
+function useFoldingCover() {
+  if (!foldingCoverAvailable) return;
   const forward = new THREE.Vector3();
   camera.getWorldDirection(forward);
   forward.y = 0;
   forward.normalize();
 
-  const faceAlongX = Math.abs(forward.x) > Math.abs(forward.z);
-  const shieldPosition = playerRig.position.clone().addScaledVector(forward, 1.5);
-  const width = faceAlongX ? 0.15 : 1.3;
-  const depth = faceAlongX ? 1.3 : 0.15;
+  const alongX = Math.abs(forward.x) > Math.abs(forward.z);
+  const position = playerRig.position.clone().addScaledVector(forward, 1.4);
+  const width = alongX ? 1.8 : 0.18;
+  const depth = alongX ? 0.18 : 1.8;
+  const bounds = {
+    minX: position.x - width / 2,
+    maxX: position.x + width / 2,
+    minY: 0,
+    maxY: 0.96,
+    minZ: position.z - depth / 2,
+    maxZ: position.z + depth / 2,
+  };
+  const blocked = wallColliders.some((wall) => {
+    const aabb = wall.userData.aabb;
+    return aabb &&
+      bounds.minX < aabb.maxX && bounds.maxX > aabb.minX &&
+      bounds.minY < aabb.maxY && bounds.maxY > aabb.minY &&
+      bounds.minZ < aabb.maxZ && bounds.maxZ > aabb.minZ;
+  });
+  if (blocked) {
+    addKillFeedEntry('FOLDING COVER — NO CLEAR SPACE');
+    return;
+  }
 
-  deployedShieldMesh = buildLevelBox(shieldPosition.x, 1.0, shieldPosition.z, width, 1.8, depth, shieldMaterial, false, true);
-  shieldAvailable = false;
+  deployedCoverMesh = buildLevelBox(position.x, 0.48, position.z, width, 0.96, depth, coverMaterial, false, true);
+
+  const topRail = new THREE.Mesh(new THREE.BoxGeometry(width, 0.06, depth), coverAccentMaterial);
+  topRail.position.y = 0.45;
+  topRail.castShadow = false;
+  topRail.receiveShadow = false;
+  deployedCoverMesh.add(topRail);
+  foldingCoverAvailable = false;
 }
 
-// Removes the deployed shield (if any) from the scene and both collision lists.
-function removeShield() {
-  if (!deployedShieldMesh) return;
-  scene.remove(deployedShieldMesh);
-  const collidableIndex = collidableMeshes.indexOf(deployedShieldMesh);
+function removeFoldingCover() {
+  if (!deployedCoverMesh) return;
+  scene.remove(deployedCoverMesh);
+  const collidableIndex = collidableMeshes.indexOf(deployedCoverMesh);
   if (collidableIndex !== -1) collidableMeshes.splice(collidableIndex, 1);
-  const colliderIndex = wallColliders.indexOf(deployedShieldMesh);
+  const colliderIndex = wallColliders.indexOf(deployedCoverMesh);
   if (colliderIndex !== -1) wallColliders.splice(colliderIndex, 1);
-  deployedShieldMesh = null;
+  deployedCoverMesh = null;
 }
 
-// Shared by both drone uses: builds the model + its own camera at
-// (position, yaw, pitch) and starts piloting it. mode is 'spawn' (the
-// attacker's scouting phase, free and not tied to any operator) or
-// 'recon' (the gadget, one deploy per round).
-function deployDrone(position, yaw, pitch, mode) {
+// Builds the survey drone and its camera, then starts piloting it.
+function deployDrone(position, yaw, pitch) {
   droneMesh = buildDroneModel();
   droneMesh.position.copy(position);
   // Hidden from the local camera — you're piloting it, so you'd just be
@@ -3545,32 +3589,14 @@ function deployDrone(position, yaw, pitch, mode) {
   droneVerticalVelocity = 0;
   droneJumpCooldownRemaining = 0;
   isDroneGrounded = false;
-  droneMode = mode;
+  droneMode = 'spawn';
   isDroneDeployed = true;
   isPilotingDrone = true;
   resetDroneBoost();
   droneHintEl.classList.add('visible');
-  if (isMobileDevice) {
-    droneHintEl.textContent = mode === 'spawn'
-      ? 'SCOUTING — Joystick Fly · HOP · BOOST · Deploying automatically when prep ends'
-      : 'RECON DRONE — Joystick Fly · HOP · BOOST · GADGET to return';
-  } else {
-    droneHintEl.textContent = mode === 'spawn'
-      ? 'SCOUTING — WASD Fly · Space Hop · Shift Boost · Deploying automatically when prep ends'
-      : 'RECON DRONE — WASD Fly · Space Hop · Shift Boost · F Return';
-  }
-}
-
-// Recon: deploys the drone and immediately pilots it; pressing F again
-// returns control to the player's body and despawns it.
-function useGadgetDrone() {
-  if (isDroneDeployed) {
-    despawnDrone();
-    return;
-  }
-  const spawnPosition = new THREE.Vector3();
-  camera.getWorldPosition(spawnPosition);
-  deployDrone(spawnPosition, playerRig.rotation.y, lookPitch, 'recon');
+  droneHintEl.textContent = isMobileDevice
+    ? 'SITE SURVEY — Joystick Fly · HOP · BOOST · Deploying when prep ends'
+    : 'SITE SURVEY — WASD Fly · Space Hop · Shift Boost · Deploying when prep ends';
 }
 
 // The attacker's scouting drone, auto-deployed at the start of Prep —
@@ -3579,11 +3605,10 @@ function useGadgetDrone() {
 function startSpawnDronePhase() {
   const spawnPosition = CONFIG.PLAYER_SPAWN.clone();
   spawnPosition.y += CONFIG.PLAYER_EYE_HEIGHT;
-  deployDrone(spawnPosition, 0, 0, 'spawn');
+  deployDrone(spawnPosition, 0, 0);
 }
 
-// Ends the attacker scouting phase specifically (as opposed to Recon's
-// gadget, which is despawned via despawnDrone() directly) — called either
+// Ends the attacker scouting phase — called either
 // when the player presses F early or when Prep's timer runs out.
 function endSpawnDronePhase() {
   if (droneMode === 'spawn') despawnDrone();
@@ -3612,8 +3637,8 @@ function despawnDrone() {
 // of that charge. Boosting again resumes draining the same charge from
 // that same point, until it eventually hits 0 and is spent for good.
 // Spent charges do NOT regenerate on their own — once both are empty,
-// boost stays unavailable until the drone itself is redeployed (a fresh
-// scouting phase or a fresh use of Recon's gadget), which is the only
+// boost stays unavailable until the drone itself is redeployed for a new
+// scouting phase, which is the only
 // thing that refills the meter — see resetDroneBoost().
 let droneBoostCharges = new Array(CONFIG.DRONE_BOOST_MAX_CHARGES).fill(CONFIG.DRONE_BOOST_CHARGE_DURATION);
 
@@ -3702,10 +3727,8 @@ function resolveDroneHorizontalMovement(deltaX, deltaZ) {
   }
 }
 
-// Finds the floor beneath the drone (so it hovers correctly on whichever
-// story it's currently over), applies gravity, and lets it "hop" off that
-// floor on Space (on a DRONE_JUMP_COOLDOWN-second cooldown) — the recon
-// drone's signature little jump over ledges.
+// Finds the floor beneath the survey drone, applies gravity, and lets it
+// hop off that floor on Space.
 function updateDroneVertical(deltaTime) {
   if (droneJumpCooldownRemaining > 0) {
     droneJumpCooldownRemaining = Math.max(0, droneJumpCooldownRemaining - deltaTime);
@@ -3774,7 +3797,11 @@ function resetRound() {
   isAiming = false;
   isFiring = false;
 
-  removeShield();
+  fieldPatchAvailable = true;
+  surveyPulseAvailable = true;
+  surveyPulseTimeRemaining = 0;
+  foldingCoverAvailable = true;
+  removeFoldingCover();
   despawnDrone();
   meleeAnimTimeRemaining = 0;
   meleeCooldownRemaining = 0;
@@ -4018,7 +4045,7 @@ const touchToggleButtons = [
   [document.getElementById('touch-lean-left-button'), () => leanDirection === -1],
   [document.getElementById('touch-lean-right-button'), () => leanDirection === 1],
 ];
-const TOUCH_GADGET_LABELS = { breach: 'BREACH', shield: 'SHIELD', drone: 'DRONE' };
+const TOUCH_GADGET_LABELS = { patch: 'PATCH', survey: 'PULSE', cover: 'COVER' };
 
 // Keeps the touch UI in step with game state each frame: toggle buttons
 // light up while their state is on, the HOP button only appears while
@@ -4135,7 +4162,7 @@ function updateHud() {
     droneJumpBarFillEl.style.width = `${Math.round(Math.max(0, Math.min(1, hopProgress)) * 100)}%`;
     droneJumpBarFillEl.style.background = hopProgress >= 1 ? 'var(--color-neon-cyan)' : '#887733';
     droneJumpHudEl.classList.toggle('ready', hopProgress >= 1);
-    gadgetStatusEl.textContent = droneMode === 'spawn' ? 'SCOUTING DRONE' : getGadgetStatusText();
+    gadgetStatusEl.textContent = droneMode === 'spawn' ? 'SITE SURVEY LINK' : getGadgetStatusText();
     reloadHintEl.textContent = '';
   } else {
     droneBoostHudEl.classList.remove('active', 'depleted');
@@ -4149,7 +4176,7 @@ function updateHud() {
   if (scoreboardEl.classList.contains('visible')) {
     sbOperatorEl.textContent = getProfile().label || currentOperator.toUpperCase();
     sbEnemiesEl.textContent = String(enemies.filter((e) => e.state !== ENEMY_STATE.DEAD).length);
-    sbBombEl.textContent = bombPlanted ? `ARMED (${Math.ceil(bombTimeRemaining)}s)` : 'NOT PLANTED';
+    sbBombEl.textContent = isBombPlanted ? `ACTIVE (${Math.ceil(bombFuseRemaining)}s)` : 'NOT UPLOADED';
     sbPhaseEl.textContent = roundPhase.toUpperCase();
   }
 }
@@ -4194,6 +4221,7 @@ function animate() {
       updateMeleeCooldown(deltaTime);
     }
     updatePlayerStationaryTracking(deltaTime);
+    updateGadgetTimers(deltaTime);
     // Bots patrol and go about their business from Prep onward — they just
     // can't see/engage the player (see Enemy._canSeePlayer) until Action
     // actually starts, since the attacker isn't even deployed yet.
